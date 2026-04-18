@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h2>My AI Assistant</h2>
+        <p>Fast • Simple • Smart Interface</p>
+    </div>
+
+    <div id="chat"></div>
+
+    <div class="input-bar">
+        <input id="input" placeholder="Ask me anything..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>

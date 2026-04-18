@@ -1,0 +1,41 @@
+async function sendMessage() {
+    const input = document.getElementById("input");
+    const chat = document.getElementById("chat");
+
+    const message = input.value.trim();
+    if (!message) return;
+
+    // Show user message
+    const userMsg = document.createElement("div");
+    userMsg.className = "msg user";
+    userMsg.textContent = message;
+    chat.appendChild(userMsg);
+
+    input.value = "";
+
+    // Show loading message
+    const aiMsg = document.createElement("div");
+    aiMsg.className = "msg ai";
+    aiMsg.textContent = "Thinking...";
+    chat.appendChild(aiMsg);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message })
+        });
+
+        const data = await response.json();
+
+        aiMsg.textContent = data.reply || "No response.";
+    } catch (error) {
+        aiMsg.textContent = "Error connecting to AI.";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
